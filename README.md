@@ -191,9 +191,10 @@ A failure after that is the app itself — most often a value in the derived env
 
 ## Backups and Restore
 
-The `main` volume is copied wholesale — `sdk.Backups.ofVolumes('main')`. No dump step and nothing excluded.
+The `main` volume is copied — `sdk.Backups.ofVolumes('main')`, no dump step.
 
 - **Included:** the SQLite database with every account, organisation, and document record; every uploaded document; the session secret; and both config files.
+- **Not included:** `config.json.unparseable-<timestamp>` and `store.json.unparseable-<timestamp>` at the volume root, the copies the package sets aside of a config file it could not parse. Uploaded documents never match these.
 - **Restore:** complete, and sessions survive because the secret does.
 - **Check the primary URL after a restore.** If the restored server does not publish the chosen address, Papra uses the preferred available address and raises the Set Primary URL task until that address returns or another is chosen.
 

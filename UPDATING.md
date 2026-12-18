@@ -17,7 +17,7 @@ TOKEN=$(curl -s "https://ghcr.io/token?scope=repository:papra-hq/papra:pull" | j
 curl -s -H "Authorization: Bearer $TOKEN" "https://ghcr.io/v2/papra-hq/papra/tags/list" | jq -r '.tags[]' | grep -E '<version>'
 ```
 
-The current pin lives in `startos/manifest/index.ts` at `images.main.source.dockerBuild.buildArgs.IMAGE` (the version before `-root` in `ghcr.io/papra-hq/papra:<version>-root`). The root `Dockerfile` supplies the temporary CA-store layer tracked in [#11](https://github.com/Start9Labs/papra-startos/issues/11); keep it until the replacement image meets that issue's system-store and runtime requirements.
+The current pin lives in `startos/manifest/index.ts` at `images.main.source.dockerBuild.buildArgs.IMAGE` (the version before `-root` in `ghcr.io/papra-hq/papra:<version>-root`). The root `Dockerfile` supplies the temporary CA-store layer tracked in [#11](https://github.com/Start9Labs/papra-startos/issues/11); keep it until the replacement image meets that issue's system-store and runtime requirements. The same `Dockerfile` fails the build when the image's Node.js is older than 26.15.1 (CVE-2026-143945); raise that floor, never lower it.
 
 ## Applying the bump
 
